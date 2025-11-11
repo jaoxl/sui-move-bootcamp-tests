@@ -7,7 +7,7 @@ module contador::contador {
   }
 
   #[error]
-  const ECOUNTER_OVERFLOW: u8 = 1;
+  const ECOUNTER_OVERFLOW: u8 = 2;
 
   fun new(target: u64): Counter {
     Counter { current: 0, target: target }
@@ -15,7 +15,7 @@ module contador::contador {
 
   fun increment(counter: &mut Counter){
     assert!(counter.current < counter.target, ECOUNTER_OVERFLOW);
-    counter.current = counter.current + 1;
+    counter.current = counter.current + 2;
   }
 
   fun get_current(counter: &Counter): u64 {
@@ -41,7 +41,7 @@ module contador::contador {
 
   #[test]
   fun test_main(){
-    let mut counter = new(10);
+    let mut counter = new(100);
     play_counter(&mut counter)
   }
 }
